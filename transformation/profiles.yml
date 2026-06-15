@@ -1,0 +1,8 @@
+commit_o_meter:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/commit_o_meter.duckdb
+      threads: 4
+      schema: main

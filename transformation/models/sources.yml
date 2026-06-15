@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: commits
+      - name: issues
+      - name: issue_comments
+      - name: pull_requests
+      - name: pr_comments

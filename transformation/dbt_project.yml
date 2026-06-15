@@ -1,0 +1,15 @@
+name: commit_o_meter
+version: 1.0.0
+profile: commit_o_meter
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+models:
+  commit_o_meter:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
