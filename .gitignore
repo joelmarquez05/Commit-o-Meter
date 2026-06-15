@@ -15,6 +15,7 @@ __pycache__/
 transformation/target/
 transformation/dbt_packages/
 transformation/logs/
+transformation/.user.yml
 
 # evidence and node
 node_modules/
