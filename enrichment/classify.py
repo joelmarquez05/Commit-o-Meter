@@ -51,17 +51,6 @@ limit ?
 """
 
 
-def _classify_with_retry(provider, text, attempts=2):
-    for i in range(attempts):
-        try:
-            return provider.classify(text)
-        except Exception as e:
-            if i + 1 == attempts:
-                print(f"  skip after {attempts} tries: {e}")
-                return None
-            time.sleep(3)
-
-
 def run():
     provider = GeminiProvider()
     con = duckdb.connect(str(DB_PATH))
@@ -71,8 +60,10 @@ def run():
 
     done = 0
     for cid, body in todo:
-        scores = _classify_with_retry(provider, body[:MAX_CHARS])
-        if scores is None:
+        try:
+            scores = provider.classify(body[:MAX_CHARS])
+        except Exception as e:
+            print(f"  skip {cid}: {e}")
             continue
         con.execute(
             "insert or replace into scores.communication_scores values (?,?,?,?,?,?,?)",
