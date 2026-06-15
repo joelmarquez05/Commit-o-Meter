@@ -4,3 +4,4 @@ duckdb
 google-genai
 python-dotenv
 pandas
+pydantic
