@@ -1,0 +1,6 @@
+dlt[duckdb]
+dbt-duckdb
+duckdb
+google-genai
+python-dotenv
+pandas

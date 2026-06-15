@@ -1,0 +1,22 @@
+# data and local artifacts
+data/
+*.duckdb
+*.duckdb.wal
+
+# secrets
+.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# dbt
+transformation/target/
+transformation/dbt_packages/
+transformation/logs/
+
+# evidence and node
+node_modules/
+dashboard/.evidence/
+dashboard/build/
