@@ -1,0 +1,6 @@
+# duckdb source pointing at the project warehouse built by dbt
+# the path is relative to this source folder and reaches the data dir at the project root
+name: commit_o_meter
+type: duckdb
+options:
+  filename: ../../../data/commit_o_meter.duckdb

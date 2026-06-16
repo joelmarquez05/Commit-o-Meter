@@ -1,0 +1,52 @@
+---
+title: Burnout risk
+---
+
+Burnout risk is one score per author per repo. It mixes timing signals like night and weekend share and volume spikes with tone signals like frustration and a falling sentiment trend. Timing weighs about four in ten and tone about six in ten. Read the tier next to the coverage column, because tone only counts the messages that already have a score.
+
+The ranking keeps authors with at least five messages so a single late night note does not float to the top.
+
+```sql top_burnout
+select
+    author,
+    repo,
+    burnout_risk_score,
+    burnout_tier,
+    n_total,
+    round(night_share, 3) as night_share,
+    round(weekend_share, 3) as weekend_share,
+    round(mean_frustration, 3) as mean_frustration,
+    scored_coverage
+from commit_o_meter.burnout
+where n_total >= 5
+order by burnout_risk_score desc
+limit 25
+```
+
+<DataTable data={top_burnout} rows=15/>
+
+```sql tier_counts
+select
+    burnout_tier,
+    count(*) as n_authors
+from commit_o_meter.burnout
+where n_total >= 5
+group by burnout_tier
+order by case burnout_tier when 'low' then 1 when 'medium' then 2 else 3 end
+```
+
+<BarChart data={tier_counts} x=burnout_tier y=n_authors title="Authors by burnout tier"/>
+
+Once the full enrichment run is done the tone signals fill in and the scatter below starts to separate calm work from frustrated work.
+
+```sql risk_scatter
+select
+    repo,
+    night_share,
+    mean_frustration,
+    burnout_risk_score
+from commit_o_meter.burnout
+where n_total >= 5 and mean_frustration is not null
+```
+
+<ScatterPlot data={risk_scatter} x=night_share y=mean_frustration series=repo title="Night share against frustration"/>
