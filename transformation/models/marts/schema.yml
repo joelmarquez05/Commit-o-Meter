@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: dim_repo
+    description: one row per repo with derived volume attributes and the hero flag
+    columns:
+      - name: repo_key
+        tests: [unique, not_null]
+      - name: repo
+        tests: [unique, not_null]
+  - name: dim_author
+    description: one row per author within a repo, surrogate key folds repo in
+    columns:
+      - name: author_key
+        tests: [unique, not_null]
+      - name: repo_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_repo')
+                field: repo_key
+  - name: dim_date
+    description: daily date spine across the range of created_at
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+      - name: date_day
+        tests: [unique, not_null]
+  - name: fact_communications
+    description: one row per communication, raw and score measures with temporal flags
+    columns:
+      - name: communication_id
+        tests: [unique, not_null]
+      - name: repo_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_repo')
+                field: repo_key
+      - name: author_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_author')
+                field: author_key
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: is_scored
+        tests: [not_null]
+  - name: mart_burnout_risk
+    description: burnout risk per author per repo from temporal and linguistic signals
+    columns:
+      - name: author_key
+        tests: [unique, not_null]
+      - name: burnout_tier
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['low', 'medium', 'high']

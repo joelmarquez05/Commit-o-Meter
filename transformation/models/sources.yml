@@ -9,3 +9,16 @@ sources:
       - name: issue_comments
       - name: pull_requests
       - name: pr_comments
+
+  - name: scores
+    schema: scores
+    description: semantic scores written by the python enrichment step, not a dbt model
+    tables:
+      - name: communication_scores
+        description: one row per scored communication, joins 1 to 1 to stg_communications
+        columns:
+          - name: communication_id
+            description: foreign key to staging.stg_communications
+            tests:
+              - unique
+              - not_null
