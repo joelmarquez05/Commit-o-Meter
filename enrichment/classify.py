@@ -16,7 +16,7 @@ from pathlib import Path
 import duckdb
 from dotenv import load_dotenv
 
-from enrichment.providers.gemini import GeminiProvider
+from enrichment.providers.factory import make_provider
 
 load_dotenv()
 
@@ -52,7 +52,7 @@ limit ?
 
 
 def run():
-    provider = GeminiProvider()
+    provider = make_provider()
     con = duckdb.connect(str(DB_PATH))
     con.execute(CREATE)
     todo = con.execute(SELECT_TODO, [LIMIT]).fetchall()

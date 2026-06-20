@@ -2,6 +2,7 @@ dlt[duckdb]
 dbt-duckdb
 duckdb
 google-genai
+openai
 python-dotenv
 pandas
 pydantic

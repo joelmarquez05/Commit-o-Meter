@@ -17,7 +17,7 @@ from pathlib import Path
 import pandas as pd
 from dotenv import load_dotenv
 
-from enrichment.providers.gemini import GeminiProvider
+from enrichment.providers.factory import make_provider
 
 load_dotenv()
 
@@ -59,7 +59,7 @@ def run():
     _ensure_dataset()
     df = pd.read_excel(DATA)
     sample = _balanced_sample(df)
-    provider = GeminiProvider()
+    provider = make_provider()
     print(f"validating on {len(sample)} comments with {provider.name} {provider.model}")
 
     tp = fp = tn = fn = 0
