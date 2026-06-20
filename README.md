@@ -54,6 +54,12 @@ python -m venv .venv
 
 Run every command from the project root. The DuckDB path in the dbt profile is relative to the root, so dbt has to be invoked from there.
 
+To run the whole chain in one go, use the wrapper. It ingests, builds staging, scores and builds the marts in order, and stops with a clear message if a step fails. Refresh the dashboard after it finishes. The steps below explain each phase on its own.
+
+```
+.venv/Scripts/python.exe run_all.py
+```
+
 ### Phase 1, ingestion
 
 Pull the five endpoints for every healthy repo into the raw schema of the DuckDB file.
