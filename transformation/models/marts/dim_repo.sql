@@ -1,5 +1,5 @@
 -- one row per repo. attributes are derived from the data only, no external lookups.
--- core-js is the hero repo for the story, everything else is a comparison.
+-- bun is the dramatic case for the story, the other six are healthy comparisons.
 with base as (
     select
         repo,
@@ -19,7 +19,7 @@ select
     repo,
     split_part(repo, '/', 1) as repo_owner,
     split_part(repo, '/', 2) as repo_name,
-    repo = 'zloirock/core-js' as is_hero_repo,
+    repo = 'oven-sh/bun' as is_dramatic_repo,
     -- a transparent volume mix label, not a judgement. discussion heavy repos lean
     -- dramatic, commit heavy lean healthy. the real verdict comes from the burnout mart.
     case

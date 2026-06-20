@@ -26,13 +26,13 @@ The pipeline follows a modern ELT shape and then adds an enrichment phase that c
 [ interactive dashboard ]
 ```
 
-The repositories are a portfolio. core-js is the hero of the story and redis, curl, vscode, kubernetes and actix web are the comparison set.
+The repositories are a portfolio. Six of them, core-js, redis, curl, vscode, kubernetes and actix web, are healthy comparisons. The seventh, oven-sh/bun, is the dramatic case. bun is not pulled in full, only a curated set of hot threads, and it is the one repo that breaks the calm band the others sit in.
 
 ## Stack
 
 * dlt for the ingestion
 * dbt and DuckDB for the transformation and the analytical marts
-* Gemini Flash for the semantic enrichment, behind a provider agnostic interface
+* a language model for the semantic enrichment, behind a provider agnostic interface. Gemini Flash and DeepSeek are both wired up, and you pick one with the `ENRICH_PROVIDER` variable
 * Evidence for the dashboard
 
 ## Setup
@@ -43,7 +43,7 @@ Copy the example environment file and add your own keys.
 cp .env.example .env
 ```
 
-You need a GitHub token and a Google AI Studio key. Then create a virtual environment and install the Python dependencies. On Windows the venv tools live under `.venv/Scripts`.
+You need a GitHub token and a key for one model provider, either a Google AI Studio key for Gemini or a DeepSeek key. Then create a virtual environment and install the Python dependencies. On Windows the venv tools live under `.venv/Scripts`.
 
 ```
 python -m venv .venv
@@ -56,13 +56,19 @@ Run every command from the project root. The DuckDB path in the dbt profile is r
 
 ### Phase 1, ingestion
 
-Pull the five endpoints for every repo into the raw schema of the DuckDB file.
+Pull the five endpoints for every healthy repo into the raw schema of the DuckDB file.
 
 ```
 .venv/Scripts/python.exe ingestion/pipeline.py
 ```
 
 Set `INGEST_MAX_PAGES` to bound how many pages each endpoint asks for, which keeps a test run small.
+
+bun is loaded apart, only a curated set of threads, not the whole repo. The load is additive, so it leaves the six controls untouched and can be run again without making duplicates.
+
+```
+.venv/Scripts/python.exe -m ingestion.bun_threads
+```
 
 ### Phase 2 and phase 4, dbt staging and marts
 
@@ -80,7 +86,7 @@ Score the staged messages with the language model. The run is incremental, so it
 .venv/Scripts/python.exe -m enrichment.classify
 ```
 
-Set `ENRICH_LIMIT` to control how many new messages one run scores.
+Set `ENRICH_LIMIT` to control how many new messages one run scores. Set `ENRICH_PROVIDER` to `gemini` or `deepseek` to choose the model behind the same interface.
 
 ### Quality check against ToxiCR
 
@@ -120,4 +126,4 @@ mart_burnout_risk gives one risk score per author per repo. It blends timing sig
 
 ## Status
 
-Phases 0 through 5 are built. Ingestion, staging, enrichment, the star schema and the dashboard all run. The remaining data step is the full enrichment, which scores most of the messages and is slow on the free tier. Run the enrichment again to add coverage, then rebuild the marts with the dbt build command above and the dashboard picks up the new scores.
+Phases 0 through 5 are built and the enrichment is complete. Every message in the dataset is scored. bun stands out as the dramatic case, the only repo with negative mean sentiment and far more frustration, sarcasm and a polite but hostile tone than the healthy controls. Part of that heat is people pushing back on machine written code. The remaining work is the write up.

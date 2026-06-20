@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: dim_repo
-    description: one row per repo with derived volume attributes and the hero flag
+    description: one row per repo with derived volume attributes and the dramatic case flag
     columns:
       - name: repo_key
         tests: [unique, not_null]
