@@ -18,7 +18,7 @@ select
     round(mean_frustration, 3) as mean_frustration,
     scored_coverage
 from commit_o_meter.burnout
-where n_total >= 5
+where meets_min_sample
 order by burnout_risk_score desc
 limit 25
 ```
@@ -30,7 +30,7 @@ select
     burnout_tier,
     count(*) as n_authors
 from commit_o_meter.burnout
-where n_total >= 5
+where meets_min_sample
 group by burnout_tier
 order by case burnout_tier when 'low' then 1 when 'medium' then 2 else 3 end
 ```
@@ -46,7 +46,7 @@ select
     mean_frustration,
     burnout_risk_score
 from commit_o_meter.burnout
-where n_total >= 5 and mean_frustration is not null
+where meets_min_sample and mean_frustration is not null
 ```
 
 <ScatterPlot data={risk_scatter} x=night_share y=mean_frustration series=repo title="Night share against frustration"/>
@@ -64,7 +64,7 @@ select
 from commit_o_meter.comments
 where author = (
     select author from commit_o_meter.burnout
-    where n_total >= 5 and mean_frustration is not null
+    where meets_min_sample and mean_frustration is not null
     order by burnout_risk_score desc
     limit 1
 )

@@ -92,6 +92,9 @@ select
     n_total,
     n_scored,
     scored_coverage,
+    -- the ranking should ignore authors with too few messages, one late note
+    -- must not float to the top. the rule lives here, not in each dashboard query.
+    n_total >= 5 as meets_min_sample,
     night_share,
     weekend_share,
     volume_spike_score,
