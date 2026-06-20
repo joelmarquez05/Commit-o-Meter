@@ -8,6 +8,7 @@ select
     is_toxic,
     sentiment,
     frustration,
+    is_sarcastic,
     is_passive_aggressive,
     hour_of_day,
     is_night,

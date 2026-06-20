@@ -2,7 +2,7 @@
 title: Activity over time
 ---
 
-This page is about timing, so it does not need any scores. It is complete today. core-js is the hero repo and you can compare its rhythm with the others. The night and weekend windows use the UTC clock, which is a simplification worth keeping in mind.
+This page is about timing, so it does not need any scores. You can compare the rhythm of each repo, when commits and comments land through the week and the day. The night and weekend windows use the UTC clock, which is a simplification worth keeping in mind. bun is a small curated set of threads, so read its volume as a sample, not as the full repo.
 
 ```sql by_week
 select
