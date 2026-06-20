@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_communications
+    description: every textual artifact in one common shape, the grain the enrichment and the fact table read
+    columns:
+      - name: communication_id
+        description: stable id per artifact, guards against a double load such as the additive bun threads
+        tests:
+          - unique
+          - not_null
+      - name: repo
+        tests: [not_null]
+      - name: event_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['commit', 'issue', 'issue_comment', 'pull_request', 'pr_comment']
