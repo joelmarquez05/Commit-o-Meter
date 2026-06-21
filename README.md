@@ -8,23 +8,7 @@ Most analytics on a repo only count things like commits and merged pull requests
 
 The pipeline follows a modern ELT shape and then adds an enrichment phase that calls a language model. Each phase hands a clean table to the next one.
 
-```text
-[ GitHub API ]
-      |
-      v   phase 1, dlt ingestion
-[ raw tables in DuckDB ]
-      |
-      v   phase 2, dbt staging
-[ stg_communications, one common shape ]
-      |
-      +--> phase 3, batch model scoring --> [ scores ]
-      |
-      v   phase 4, dbt marts
-[ star schema, fact and dimensions, burnout mart ]
-      |
-      v   phase 5, Evidence
-[ interactive dashboard ]
-```
+![ELT pipeline](docs/ELT_diagram.png)
 
 The repositories are a portfolio. Six of them, core-js, redis, curl, vscode, kubernetes and actix web, are healthy comparisons. Two are dramatic cases, pulled as a curated set of hot threads rather than in full. oven-sh/bun is heavy on sarcasm, a protest against machine written code. organicmaps is heavy on a polite but hostile tone, a governance fight between maintainers that lives in GitHub Discussions. They are the repos that break the calm band the others sit in.
 
@@ -128,6 +112,8 @@ The warehouse has four schemas.
 * marts, the star schema
 
 The marts are a fact table and three dimensions. fact_communications has one row per message and left joins the scores, so every message is present even before it has been scored. dim_repo, dim_author and dim_date describe the repo, the person and the day. The author key folds the repo in, so the same login in two repos becomes two author rows.
+
+![Star schema](docs/star_schema.png)
 
 mart_burnout_risk gives one risk score per author per repo. It blends timing signals like night and weekend share and volume spikes with tone signals like frustration, negative sentiment, the toxic share and a falling sentiment trend. The weights are written out in plain SQL so they are easy to read and easy to argue about.
 
