@@ -10,6 +10,10 @@ with unioned as (
     select * from {{ ref('stg_pull_requests') }}
     union all
     select * from {{ ref('stg_pr_comments') }}
+    union all
+    select * from {{ ref('stg_discussions') }}
+    union all
+    select * from {{ ref('stg_discussion_comments') }}
 )
 select
     communication_id,

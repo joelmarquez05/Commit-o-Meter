@@ -9,6 +9,8 @@ sources:
       - name: issue_comments
       - name: pull_requests
       - name: pr_comments
+      - name: discussions
+      - name: discussion_comments
 
   - name: scores
     schema: scores
