@@ -2,7 +2,7 @@
 title: Commit o Meter
 ---
 
-This dashboard reads public GitHub repositories and shows how the people who work on them sound. It blends when people work with how they write. Six repositories are the healthy comparison set. One, oven-sh/bun, is a curated set of hot threads and it plays the dramatic case. Every message is scored by a language model for sentiment, frustration, sarcasm and a polite but hostile tone.
+This dashboard reads public GitHub repositories and shows how the people who work on them sound. It blends when people work with how they write. Six repositories are the healthy comparison set. Two more, oven-sh/bun and organicmaps, are curated sets of hot threads and they play the dramatic cases, each with its own flavour of heat. Every message is scored by a language model for sentiment, frustration, sarcasm and a polite but hostile tone.
 
 ```sql kpis
 select
@@ -20,7 +20,7 @@ from commit_o_meter.fact
 
 ## How the repos sound
 
-The healthy repos all sit in a narrow band of mildly positive sentiment. bun is the one that breaks it. It is the only repo with negative mean sentiment, and it carries far more frustration, sarcasm and passive aggression than the rest.
+The healthy repos all sit in a narrow band of mildly positive sentiment. Two repos break it, organicmaps and bun, the only two with negative mean sentiment. organicmaps leans on a polite but hostile tone from a governance fight, bun leans on sarcasm from a protest against machine written code.
 
 ```sql tone_by_repo
 select
@@ -81,6 +81,25 @@ limit 8
 ```
 
 <DataTable data={bun_sarcastic} rows=8 wrapTitles=true/>
+
+## The organicmaps drama, in their own words
+
+A different flavour of heat. This is a governance fight, so the tone is less sarcasm and more frustration and a polite but hostile push back.
+
+```sql om_angry
+select
+    author,
+    snippet,
+    round(sentiment, 2) as sentiment,
+    round(frustration, 2) as frustration,
+    is_passive_aggressive
+from commit_o_meter.comments
+where repo = 'organicmaps/organicmaps'
+order by frustration desc, sentiment asc
+limit 8
+```
+
+<DataTable data={om_angry} rows=8 wrapTitles=true/>
 
 ## A calm repo for contrast
 

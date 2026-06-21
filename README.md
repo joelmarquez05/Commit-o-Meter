@@ -26,7 +26,7 @@ The pipeline follows a modern ELT shape and then adds an enrichment phase that c
 [ interactive dashboard ]
 ```
 
-The repositories are a portfolio. Six of them, core-js, redis, curl, vscode, kubernetes and actix web, are healthy comparisons. The seventh, oven-sh/bun, is the dramatic case. bun is not pulled in full, only a curated set of hot threads, and it is the one repo that breaks the calm band the others sit in.
+The repositories are a portfolio. Six of them, core-js, redis, curl, vscode, kubernetes and actix web, are healthy comparisons. Two are dramatic cases, pulled as a curated set of hot threads rather than in full. oven-sh/bun is heavy on sarcasm, a protest against machine written code. organicmaps is heavy on a polite but hostile tone, a governance fight between maintainers that lives in GitHub Discussions. They are the repos that break the calm band the others sit in.
 
 ## Stack
 
@@ -70,10 +70,11 @@ Pull the five endpoints for every healthy repo into the raw schema of the DuckDB
 
 Set `INGEST_MAX_PAGES` to bound how many pages each endpoint asks for, which keeps a test run small.
 
-bun is loaded apart, only a curated set of threads, not the whole repo. The load is additive, so it leaves the six controls untouched and can be run again without making duplicates.
+The two dramatic repos are loaded apart, only a curated set of threads, not the whole repo. Both loads are additive, so they leave the controls untouched and can be run again without making duplicates. bun comes from issues and pulls, organicmaps from GitHub Discussions over the GraphQL API.
 
 ```
 .venv/Scripts/python.exe -m ingestion.bun_threads
+.venv/Scripts/python.exe -m ingestion.organicmaps_threads
 ```
 
 ### Phase 2 and phase 4, dbt staging and marts
@@ -132,4 +133,4 @@ mart_burnout_risk gives one risk score per author per repo. It blends timing sig
 
 ## Status
 
-Phases 0 through 5 are built and the enrichment is complete. Every message in the dataset is scored. bun stands out as the dramatic case, the only repo with negative mean sentiment and far more frustration, sarcasm and a polite but hostile tone than the healthy controls. Part of that heat is people pushing back on machine written code. The remaining work is the write up.
+Phases 0 through 5 are built and the enrichment is complete. Every message in the dataset is scored. Two repos stand out with negative mean sentiment, organicmaps and bun, each with its own flavour of heat, while the six controls sit in a calm positive band. organicmaps is the angriest on a polite but hostile tone, bun the most sarcastic. The remaining work is the write up.
